@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HioApp</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css">
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;background:#F8F7F5}
+  .nav-item{display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:8px;
+    font-size:13px;color:#5F5E5A;cursor:pointer;border-left:2px solid transparent;transition:all .15s;text-decoration:none}
+  .nav-item:hover{background:#F1EFE8;color:#2C2C2A}
+  .nav-item.active{background:#FBEAF0;color:#D4537E;border-left-color:#D4537E;font-weight:500}
+  .btn{padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:all .15s;
+    border:0.5px solid #d1cfc6;background:transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+  .btn:hover{background:#F1EFE8}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:#D4537E;color:#fff;border-color:#D4537E}
+  .btn-primary:hover{background:#C04570}
+  .btn-danger{background:#FCEBEB;color:#A32D2D;border-color:#F0A0A0}
+  .btn-sm{padding:4px 10px;font-size:12px}
+  .card{background:#fff;border:0.5px solid #E8E6DE;border-radius:12px;padding:16px}
+  .input{width:100%;padding:7px 10px;border:0.5px solid #d1cfc6;border-radius:8px;
+    font-size:13px;font-family:inherit;background:#fff;outline:none;transition:border .15s}
+  .input:focus{border-color:#D4537E}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:8px 12px;font-size:11px;font-weight:500;color:#888780;
+    border-bottom:0.5px solid #E8E6DE;white-space:nowrap;background:#FAFAF8}
+  td{padding:9px 12px;border-bottom:0.5px solid #E8E6DE;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#FAFAF8}
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+  .badge-verde{background:#E1F5EE;color:#0F6E56}
+  .badge-rosa{background:#FBEAF0;color:#993556}
+  .badge-azul{background:#E6F1FB;color:#185FA5}
+  .badge-amber{background:#FAEEDA;color:#854F0B}
+  .badge-cinza{background:#F1EFE8;color:#444441}
+  .badge-red{background:#FCEBEB;color:#A32D2D}
+  .badge-lilas{background:#EEEDFE;color:#3C3489}
+  .tab-btn{padding:8px 16px;font-size:13px;cursor:pointer;color:#888780;
+    border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit}
+  .tab-btn.active{color:#D4537E;border-bottom-color:#D4537E;font-weight:500}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;
+    display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-bg.open{display:flex}
+  .spinner{animation:spin 1s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .fade-in{animation:fadeIn .2s ease}
+  .toast{position:fixed;bottom:24px;right:24px;z-index:999;padding:10px 18px;
+    border-radius:8px;font-size:13px;color:#fff;max-width:320px;
+    animation:fadeIn .2s ease;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+</style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+<!-- SIDEBAR -->
+<aside class="w-52 bg-white border-r border-gray-100 flex flex-col flex-shrink-0">
+  <div class="px-4 py-4 border-b border-gray-100">
+    <div class="text-[17px] font-semibold" style="color:#D4537E">✦ HioApp</div>
+    <div class="text-xs text-gray-400 mt-0.5">Salão de Beleza</div>
+  </div>
+
+  <nav class="flex-1 py-3 px-3 space-y-0.5 overflow-y-auto">
+    <a class="nav-item" data-page="dashboard"><i class="ti ti-layout-dashboard text-base"></i>Dashboard</a>
+    <p class="px-2 pt-3 pb-1 text-[10px] font-medium text-gray-400 uppercase tracking-widest">Operação</p>
+    <a class="nav-item" data-page="agenda"><i class="ti ti-calendar text-base"></i>Agenda</a>
+    <a class="nav-item" data-page="clientes"><i class="ti ti-users text-base"></i>Clientes</a>
+    <a class="nav-item" data-page="servicos"><i class="ti ti-scissors text-base"></i>Serviços</a>
+    <a class="nav-item" data-page="profissionais"><i class="ti ti-user-star text-base"></i>Profissionais</a>
+    <p class="px-2 pt-3 pb-1 text-[10px] font-medium text-gray-400 uppercase tracking-widest">Gestão</p>
+    <a class="nav-item" data-page="financeiro"><i class="ti ti-coin text-base"></i>Financeiro</a>
+    <a class="nav-item" data-page="produtos"><i class="ti ti-package text-base"></i>Produtos</a>
+    <a class="nav-item" data-page="fidelidade"><i class="ti ti-star text-base"></i>Fidelidade</a>
+    <a class="nav-item" data-page="relatorios"><i class="ti ti-chart-bar text-base"></i>Relatórios</a>
+  </nav>
+
+  <div class="px-4 py-3 border-t border-gray-100">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-medium flex-shrink-0"
+           style="background:#FBEAF0;color:#D4537E" id="user-avatar">AD</div>
+      <div class="min-w-0">
+        <div class="text-[12px] font-medium text-gray-700 truncate" id="user-nome">Carregando...</div>
+        <div class="text-[11px] text-gray-400 capitalize" id="user-perfil">—</div>
+      </div>
+      <button onclick="logout()" class="btn btn-sm ml-auto" title="Sair"><i class="ti ti-logout"></i></button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="flex-1 flex flex-col overflow-hidden">
+  <header class="h-[52px] bg-white border-b border-gray-100 flex items-center justify-between px-5 flex-shrink-0">
+    <h1 class="text-[15px] font-medium" id="page-title">Dashboard</h1>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg border text-gray-500"
+           style="border-color:#E8E6DE" id="ws-badge">
+        <span class="w-1.5 h-1.5 rounded-full bg-gray-300" id="ws-dot"></span>
+        <span id="ws-txt">Offline</span>
+      </div>
+      <button onclick="abrirModal('agendamento')" class="btn btn-primary btn-sm">
+        <i class="ti ti-plus"></i>Novo Agendamento
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto p-5" id="main">
+    <div class="flex items-center justify-center h-full text-gray-400">
+      <i class="ti ti-loader-2 text-3xl spinner"></i>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="bg-white rounded-xl w-[480px] max-w-full max-h-[90vh] overflow-y-auto" style="border:0.5px solid #E8E6DE">
+    <div class="flex items-center justify-between px-5 py-4" style="border-bottom:0.5px solid #E8E6DE">
+      <h2 class="font-medium" id="modal-titulo">Modal</h2>
+      <button onclick="fecharModal()" class="btn btn-sm"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="p-5" id="modal-corpo"></div>
+    <div class="flex justify-end gap-2 px-5 py-3" style="border-top:0.5px solid #E8E6DE">
+      <button onclick="fecharModal()" class="btn">Cancelar</button>
+      <button onclick="salvarModal()" class="btn btn-primary" id="btn-salvar">
+        <i class="ti ti-check"></i>Salvar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// ── Configuração ──────────────────────────────────────────
+const API_URL = window.location.origin + '/api';
+let TOKEN     = localStorage.getItem('hioapp_token');
+let USER      = JSON.parse(localStorage.getItem('hioapp_user') || 'null');
+let modalTipo = null;
+let modalDados = {};
+
+// ── API helper ────────────────────────────────────────────
+async function api(path, opts = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...opts,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+      ...(opts.headers || {}),
+    },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+
+  if (res.status === 401) { logout(); return null; }
+
+  const data = await res.json();
+  if (!res.ok) { toast(data.error || 'Erro na requisição', 'erro'); throw new Error(data.error); }
+  return data;
+}
+
+const get    = (p, q = {}) => api(`${p}?${new URLSearchParams(q)}`.replace('?','').includes('?') ? `${p}?${new URLSearchParams(q)}` : (Object.keys(q).length ? `${p}?${new URLSearchParams(q)}` : p));
+const post   = (p, b) => api(p, { method: 'POST',   body: b });
+const put    = (p, b) => api(p, { method: 'PUT',    body: b });
+const patch  = (p, b) => api(p, { method: 'PATCH',  body: b });
+const del    = (p)    => api(p, { method: 'DELETE' });
+
+// ── Navegação ─────────────────────────────────────────────
+const titulos = { dashboard:'Dashboard', agenda:'Agenda', clientes:'Clientes',
+  servicos:'Serviços', profissionais:'Profissionais', financeiro:'Financeiro',
+  produtos:'Produtos', fidelidade:'Fidelidade', relatorios:'Relatórios' };
+
+document.querySelectorAll('[data-page]').forEach(el =>
+  el.addEventListener('click', e => { e.preventDefault(); navegar(el.dataset.page); })
+);
+
+async function navegar(pagina) {
+  document.querySelectorAll('[data-page]').forEach(e => e.classList.remove('active'));
+  document.querySelector(`[data-page="${pagina}"]`)?.classList.add('active');
+  document.getElementById('page-title').textContent = titulos[pagina] || pagina;
+
+  const main = document.getElementById('main');
+  main.innerHTML = `<div class="flex items-center justify-center h-40 text-gray-400">
+    <i class="ti ti-loader-2 text-2xl spinner"></i></div>`;
+
+  try {
+    const html = await paginas[pagina]?.();
+    main.innerHTML = `<div class="fade-in">${html || '<p>Página em construção.</p>'}</div>`;
+    await inicializarPagina(pagina);
+  } catch(e) {
+    main.innerHTML = `<div class="card text-center py-10 text-gray-500">
+      <i class="ti ti-alert-circle text-xl mb-2 block"></i>${e.message}</div>`;
+  }
+}
+
+// ── PÁGINAS ───────────────────────────────────────────────
+const paginas = {
+
+  // DASHBOARD
+  async dashboard() {
+    const d = await get('/dashboard');
+    const dd = d.data;
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="grid grid-cols-4 gap-3 mb-5">
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1.5"><i class="ti ti-calendar-check"></i> Agendamentos hoje</p>
+        <p class="text-2xl font-medium" style="color:#D4537E">${dd.agendamentos_hoje}</p>
+        <p class="text-[11px] text-gray-400 mt-1">${dd.em_atendimento} em atendimento</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1.5"><i class="ti ti-coin"></i> Faturamento do dia</p>
+        <p class="text-2xl font-medium" style="color:#1D9E75">${fmt(dd.faturamento_dia)}</p>
+        <p class="text-[11px] text-gray-400 mt-1">Mês: ${fmt(dd.faturamento_mes)}</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1.5"><i class="ti ti-users"></i> Clientes ativos</p>
+        <p class="text-2xl font-medium" style="color:#534AB7">${dd.clientes_ativos}</p>
+        <p class="text-[11px] text-gray-400 mt-1">Lucro mês: ${fmt(dd.lucro_mes)}</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1.5"><i class="ti ti-trending-up"></i> Lucro / mês</p>
+        <p class="text-2xl font-medium" style="color:#BA7517">${fmt(dd.lucro_mes)}</p>
+        <p class="text-[11px] text-gray-400 mt-1">Margem: ${dd.margem || 0}%</p></div>
+    </div>
+    <div class="grid grid-cols-3 gap-4">
+      <div class="card col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500">Próximos atendimentos hoje</span>
+          <button onclick="navegar('agenda')" class="btn btn-sm">Ver agenda</button>
+        </div>
+        <table><thead><tr><th>Horário</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Status</th></tr></thead>
+        <tbody>${(dd.proximos_atendimentos||[]).map(a=>`<tr>
+          <td>${new Date(a.data_hora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td>
+          <td>${a.cliente}</td><td>${a.servico}</td><td>${a.profissional}</td>
+          <td><span class="badge ${badgeStatus(a.status)}">${a.status.replace('_',' ')}</span></td>
+        </tr>`).join('')||'<tr><td colspan="5" class="text-center text-gray-400 py-4">Nenhum agendamento hoje</td></tr>'}</tbody></table>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div class="card">
+          <p class="text-xs font-medium text-gray-500 mb-3">Serviços mais realizados</p>
+          ${(dd.servicos_top||[]).map(s=>{
+            const pct = dd.servicos_top[0]?.total ? Math.round(s.total/dd.servicos_top[0].total*100) : 0;
+            return `<div class="mb-2"><div class="flex justify-between text-xs mb-1"><span>${s.nome}</span><span class="text-gray-400">${s.total}x</span></div>
+            <div class="h-1.5 rounded bg-gray-100"><div class="h-1.5 rounded" style="width:${pct}%;background:#D4537E"></div></div></div>`;
+          }).join('')||'<p class="text-xs text-gray-400">Nenhum atendimento ainda</p>'}
+        </div>
+        <div class="card">
+          <p class="text-xs font-medium text-gray-500 mb-3"><i class="ti ti-cake"></i> Aniversariantes do mês</p>
+          ${(dd.aniversariantes||[]).map(a=>`
+          <div class="flex items-center gap-2 mb-2 text-xs">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-medium flex-shrink-0"
+                 style="background:#FBEAF0;color:#D4537E">${a.nome.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+            <span>${a.nome}</span>
+            <span class="ml-auto text-gray-400">${new Date(a.data_nascimento+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span>
+          </div>`).join('')||'<p class="text-xs text-gray-400">Nenhum este mês</p>'}
+        </div>
+      </div>
+    </div>`;
+  },
+
+  // CLIENTES
+  async clientes() {
+    const d = await get('/clientes', { por: 50 });
+    return `
+    <div class="flex items-center gap-3 mb-4">
+      <div class="flex items-center gap-2 flex-1 max-w-xs input"><i class="ti ti-search text-gray-400"></i>
+        <input id="busca-cli" placeholder="Pesquisar cliente..." class="flex-1 outline-none text-sm bg-transparent"
+               oninput="filtrarTabela('busca-cli','tbody-cli')"></div>
+      <button onclick="abrirModal('cliente')" class="btn btn-primary btn-sm ml-auto">
+        <i class="ti ti-plus"></i>Novo cliente</button>
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Nome</th><th>Telefone</th><th>WhatsApp</th><th>Pontos</th><th>Status</th><th></th></tr></thead>
+      <tbody id="tbody-cli">${(d.data||[]).map(c=>`<tr>
+        <td><div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-medium flex-shrink-0"
+               style="background:#FBEAF0;color:#D4537E">${c.nome.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+          <span>${c.nome}</span></div></td>
+        <td>${c.telefone||'—'}</td>
+        <td>${c.whatsapp||'—'}</td>
+        <td><span class="badge badge-rosa">${c.pontos_fidelidade} pts</span></td>
+        <td><span class="badge ${c.ativo ? 'badge-verde':'badge-red'}">${c.ativo?'Ativa':'Inativa'}</span></td>
+        <td class="flex gap-1">
+          <button onclick="abrirModal('cliente',${JSON.stringify(c).replace(/"/g,'&quot;')})" class="btn btn-sm"><i class="ti ti-edit"></i></button>
+          <button onclick="excluirItem('clientes','${c.id}','${c.nome}')" class="btn btn-sm btn-danger"><i class="ti ti-trash"></i></button>
+        </td>
+      </tr>`).join('')||'<tr><td colspan="6" class="text-center text-gray-400 py-6">Nenhum cliente cadastrado</td></tr>'}
+      </tbody></table></div>`;
+  },
+
+  // SERVIÇOS
+  async servicos() {
+    const d = await get('/servicos');
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="flex justify-end mb-4">
+      <button onclick="abrirModal('servico')" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i>Novo serviço</button>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+    ${(d.data||[]).map(s=>`
+      <div class="card" style="border-left:3px solid #D4537E">
+        <div class="font-medium mb-1">${s.nome}</div>
+        <div class="text-xs text-gray-400 mb-3">${s.descricao||'—'}</div>
+        <div class="flex justify-between items-center">
+          <span class="font-medium" style="color:#1D9E75">${fmt(s.valor)}</span>
+          <span class="text-xs text-gray-400"><i class="ti ti-clock"></i> ${s.duracao_min} min</span>
+        </div>
+        <div class="flex gap-1 mt-3">
+          <button onclick="abrirModal('servico',${JSON.stringify(s).replace(/"/g,'&quot;')})" class="btn btn-sm flex-1"><i class="ti ti-edit"></i> Editar</button>
+          <button onclick="excluirItem('servicos','${s.id}','${s.nome}')" class="btn btn-sm btn-danger"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  },
+
+  // PROFISSIONAIS
+  async profissionais() {
+    const d = await get('/profissionais');
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="flex justify-end mb-4">
+      <button onclick="abrirModal('profissional')" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i>Nova profissional</button>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+    ${(d.data||[]).map(p=>`
+      <div class="card">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center text-base font-medium flex-shrink-0"
+               style="background:#FBEAF0;color:#D4537E">${p.nome.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+          <div><div class="font-medium">${p.nome}</div><div class="text-xs text-gray-400">${p.especialidade||'—'}</div></div>
+        </div>
+        <div class="text-xs space-y-2">
+          <div class="flex justify-between"><span class="text-gray-400">Comissão</span><span style="color:#1D9E75" class="font-medium">${p.comissao}%</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Atend. hoje</span><span class="font-medium">${p.atendimentos_hoje||0}</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Faturamento/mês</span><span class="font-medium">${fmt(p.faturamento_mes||0)}</span></div>
+        </div>
+        <div class="flex gap-1 mt-3">
+          <button onclick="abrirModal('profissional',${JSON.stringify(p).replace(/"/g,'&quot;')})" class="btn btn-sm flex-1"><i class="ti ti-edit"></i> Editar</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  },
+
+  // FINANCEIRO
+  async financeiro() {
+    const d = await get('/financeiro');
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="grid grid-cols-4 gap-3 mb-5">
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1">Faturamento do mês</p><p class="text-2xl font-medium" style="color:#1D9E75">${fmt(d.data.faturamento)}</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1">Despesas do mês</p><p class="text-2xl font-medium" style="color:#D4537E">${fmt(d.data.despesas)}</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1">Lucro líquido</p><p class="text-2xl font-medium" style="color:#534AB7">${fmt(d.data.lucro)}</p></div>
+      <div class="card"><p class="text-[11px] text-gray-400 mb-1">Margem</p><p class="text-2xl font-medium" style="color:#BA7517">${d.data.margem}%</p></div>
+    </div>
+    <div class="flex gap-4">
+      <div class="card flex-1">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-medium text-gray-500">Por categoria</span>
+          <button onclick="abrirModal('transacao')" class="btn btn-sm btn-primary"><i class="ti ti-plus"></i>Lançamento</button>
+        </div>
+        <table><thead><tr><th>Categoria</th><th>Tipo</th><th>Total</th></tr></thead>
+        <tbody>${(d.data.por_categoria||[]).map(c=>`<tr>
+          <td>${c.categoria}</td>
+          <td><span class="badge ${c.tipo==='entrada'?'badge-verde':'badge-red'}">${c.tipo}</span></td>
+          <td>${fmt(c.total)}</td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  },
+
+  // PRODUTOS
+  async produtos() {
+    const d = await get('/produtos');
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="flex items-center gap-3 mb-4">
+      <div class="flex items-center gap-2 flex-1 max-w-xs input"><i class="ti ti-search text-gray-400"></i>
+        <input id="busca-prod" placeholder="Pesquisar produto..." class="flex-1 outline-none text-sm bg-transparent"
+               oninput="filtrarTabela('busca-prod','tbody-prod')"></div>
+      <button onclick="abrirModal('produto')" class="btn btn-primary btn-sm ml-auto"><i class="ti ti-plus"></i>Novo produto</button>
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Vl. Compra</th><th>Vl. Venda</th><th>Fornecedor</th><th></th></tr></thead>
+      <tbody id="tbody-prod">${(d.data||[]).map(p=>`<tr>
+        <td>${p.nome}</td>
+        <td><span class="badge badge-lilas">${p.categoria||'—'}</span></td>
+        <td><span class="${p.quantidade<=p.estoque_minimo?'badge badge-red':'badge badge-verde'}">${p.quantidade} un</span></td>
+        <td>${fmt(p.valor_compra)}</td>
+        <td>${fmt(p.valor_venda)}</td>
+        <td>${p.fornecedor||'—'}</td>
+        <td class="flex gap-1">
+          <button onclick="abrirModal('produto',${JSON.stringify(p).replace(/"/g,'&quot;')})" class="btn btn-sm"><i class="ti ti-edit"></i></button>
+          <button onclick="excluirItem('produtos','${p.id}','${p.nome}')" class="btn btn-sm btn-danger"><i class="ti ti-trash"></i></button>
+        </td>
+      </tr>`).join('')||'<tr><td colspan="7" class="text-center text-gray-400 py-6">Nenhum produto cadastrado</td></tr>'}
+      </tbody></table></div>`;
+  },
+
+  // FIDELIDADE
+  async fidelidade() {
+    const d = await get('/fidelidade');
+    return `
+    <div class="grid grid-cols-2 gap-4">
+      <div class="card">
+        <p class="text-xs font-medium text-gray-500 mb-3">Ranking de pontos</p>
+        <table><thead><tr><th>#</th><th>Cliente</th><th>Pontos</th><th>Ação</th></tr></thead>
+        <tbody>${(d.clientes||[]).map((c,i)=>`<tr>
+          <td class="text-gray-400">${i+1}</td>
+          <td>${c.nome}</td>
+          <td><span class="badge badge-rosa">${c.pontos_fidelidade} pts</span></td>
+          <td><button onclick="abrirModal('resgate',${JSON.stringify({cliente_id:c.id,cliente_nome:c.nome,pontos:c.pontos_fidelidade}).replace(/"/g,'&quot;')})" class="btn btn-sm">Resgatar</button></td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+      <div class="card">
+        <p class="text-xs font-medium text-gray-500 mb-3">Recompensas disponíveis</p>
+        ${(d.recompensas||[]).map(r=>`
+        <div class="flex items-center justify-between py-3" style="border-bottom:0.5px solid #E8E6DE">
+          <div><div class="font-medium text-sm">${r.nome}</div>
+          <div class="text-xs text-gray-400">${r.descricao||''}</div></div>
+          <span class="badge badge-rosa ml-4">${r.pontos} pts</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  },
+
+  // RELATÓRIOS
+  async relatorios() {
+    const [cli, fin, serv] = await Promise.all([
+      get('/relatorios/clientes'), get('/relatorios/financeiro'), get('/relatorios/servicos')
+    ]);
+    const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+    return `
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div class="card">
+        <p class="text-xs font-medium text-gray-500 mb-3">Clientes mais frequentes</p>
+        <table><thead><tr><th>Cliente</th><th>Visitas</th><th>Total gasto</th></tr></thead>
+        <tbody>${(cli.frequentes||[]).map(c=>`<tr>
+          <td>${c.nome}</td><td>${c.visitas}</td><td>${fmt(c.total_gasto)}</td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+      <div class="card">
+        <p class="text-xs font-medium text-gray-500 mb-3">Desempenho por profissional</p>
+        <table><thead><tr><th>Profissional</th><th>Atend.</th><th>Faturamento</th><th>Comissão</th></tr></thead>
+        <tbody>${(fin.por_profissional||[]).map(p=>`<tr>
+          <td>${p.nome}</td><td>${p.atendimentos}</td><td>${fmt(p.faturamento)}</td><td>${fmt(p.comissao)}</td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <p class="text-xs font-medium text-gray-500 mb-3">Serviços realizados no mês</p>
+      <table><thead><tr><th>Serviço</th><th>Categoria</th><th>Qtd.</th><th>Receita total</th></tr></thead>
+      <tbody>${(serv.data||[]).map(s=>`<tr>
+        <td>${s.nome}</td><td>${s.categoria||'—'}</td><td>${s.total_realizados}</td><td>${fmt(s.receita_total)}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>`;
+  },
+
+  // AGENDA com calendário
+  async agenda() {
+    if (!window.agendaData) {
+      window.agendaData = { currentDate: new Date().toISOString().split('T')[0] };
+    }
+    const selectedDate = window.agendaData.currentDate;
+    const d = await get('/agendamentos', { data: selectedDate });
+    
+    // Função para renderizar o calendário
+    const renderCalendar = (dateStr) => {
+      const date = new Date(dateStr);
+      const year = date.getFullYear();
+      const month = date.getMonth(); // 0-11
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const firstDayWeek = firstDay.getDay(); // 0 (domingo) to 6 (sábado)
+      const daysInMonth = lastDay.getDate();
+      
+      const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+      let html = `
+        <div class="card mb-4">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="mudarMes(-1)" class="btn btn-sm"><i class="ti ti-chevron-left"></i></button>
+            <h3 class="font-semibold">${monthNames[month]} de ${year}</h3>
+            <button onclick="mudarMes(1)" class="btn btn-sm"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div class="grid grid-cols-7 gap-2 mb-2">
+            ${['Dom','Seg','Ter','Qua','Qui','Sex','Sab'].map(d=>`<div class="text-center text-xs font-medium text-gray-500">${d}</div>`).join('')}
+      `;
+      
+      // Dias vazios no início
+      for (let i = 0; i < firstDayWeek; i++) {
+        html += `<div></div>`;
+      }
+      
+      // Dias do mês
+      const todayStr = new Date().toISOString().split('T')[0];
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayStr = new Date(year, month, day).toISOString().split('T')[0];
+        const isSelected = dayStr === selectedDate;
+        const isToday = dayStr === todayStr;
+        const hasAppointments = d.data?.some(a => a.data_hora.startsWith(dayStr));
+        html += `
+          <div 
+            class="p-2 rounded-lg text-center cursor-pointer hover:bg-gray-50 ${isSelected ? 'bg-pink-100 border border-pink-300' : ''} ${isToday ? 'ring-1 ring-pink-200' : ''}"
+            onclick="selecionarData('${dayStr}')"
+          >
+            <div class="text-sm font-medium">${day}</div>
+            ${hasAppointments ? '<div class="w-1.5 h-1.5 rounded-full bg-pink-500 mx-auto mt-1"></div>' : ''}
+          </div>
+        `;
+      }
+      
+      html += `</div></div>`;
+      return html;
+    };
+    
+    return `
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm text-gray-500">${new Date(selectedDate).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
+      <button onclick="abrirModal('agendamento')" class="btn btn-primary btn-sm"><i class="ti ti-plus"></i>Novo agendamento</button>
+    </div>
+    ${renderCalendar(selectedDate)}
+    <div class="card"><table>
+      <thead><tr><th>Horário</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead>
+      <tbody>${(d.data||[]).sort((a,b)=>new Date(a.data_hora)-new Date(b.data_hora)).map(a=>`<tr>
+        <td class="font-medium">${new Date(a.data_hora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td>
+        <td>${a.cliente_nome}</td><td>${a.servico_nome}</td><td>${a.profissional_nome}</td>
+        <td>${new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(a.valor_cobrado||0)}</td>
+        <td><span class="badge ${badgeStatus(a.status)}">${a.status.replace('_',' ')}</span></td>
+        <td><select onchange="mudarStatus('${a.id}',this.value)" class="input" style="padding:3px 6px;font-size:11px;width:auto">
+          <option value="">Mudar status</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="em_atendimento">Em atendimento</option>
+          <option value="finalizado">Finalizado</option>
+          <option value="cancelado">Cancelado</option>
+        </select></td>
+      </tr>`).join('')||`<tr><td colspan="7" class="text-center text-gray-400 py-8">Nenhum agendamento para esta data</td></tr>`}
+      </tbody></table></div>`;
+  }
+};
+
+// ── MODAIS ────────────────────────────────────────────────
+const formTemplates = {
+  agendamento: (d={}) => `<form id="mform" class="space-y-3">
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Cliente *</label>
+    <select name="cliente_id" class="input" id="sel-cliente"><option value="">Carregando...</option></select></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Serviço *</label>
+      <select name="servico_id" class="input" id="sel-servico"><option value="">Carregando...</option></select></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Profissional *</label>
+      <select name="profissional_id" class="input" id="sel-profissional"><option value="">Carregando...</option></select></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Data *</label>
+      <input type="date" name="data" class="input" value="${d.data || (window.agendaData?.currentDate || new Date().toISOString().split('T')[0])}" required></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Horário *</label>
+      <select name="hora" class="input">${['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00'].map(h=>`<option>${h}</option>`).join('')}</select></div>
+    </div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Observações</label>
+    <textarea name="observacoes" class="input" rows="2" placeholder="Preferências, alergias...">${d.observacoes||''}</textarea></div>
+    <div class="flex items-center gap-2 text-xs p-3 rounded-lg" style="background:#E1F5EE;color:#0F6E56">
+      <i class="ti ti-brand-whatsapp"></i> Confirmação via WhatsApp será enviada automaticamente.</div>
+  </form>`,
+
+  cliente: (d={}) => `<form id="mform" class="space-y-3">
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Nome *</label>
+      <input name="nome" class="input" required value="${d.nome||''}" placeholder="Nome completo"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">CPF</label>
+      <input name="cpf" class="input" value="${d.cpf||''}" placeholder="000.000.000-00"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Telefone</label>
+      <input name="telefone" class="input" value="${d.telefone||''}" placeholder="(27) 99900-0000"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">WhatsApp</label>
+      <input name="whatsapp" class="input" value="${d.whatsapp||''}" placeholder="(27) 99900-0000"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">E-mail</label>
+      <input name="email" type="email" class="input" value="${d.email||''}" placeholder="email@exemplo.com"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Nascimento</label>
+      <input name="data_nascimento" type="date" class="input" value="${d.data_nascimento?.split('T')[0]||''}"></div>
+    </div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Endereço</label>
+    <input name="endereco" class="input" value="${d.endereco||''}" placeholder="Rua, número, bairro, cidade"></div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Observações</label>
+    <textarea name="observacoes" class="input" rows="2" placeholder="Alergias, preferências...">${d.observacoes||''}</textarea></div>
+  </form>`,
+
+  servico: (d={}) => `<form id="mform" class="space-y-3">
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Nome *</label>
+    <input name="nome" class="input" required value="${d.nome||''}" placeholder="Nome do serviço"></div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Descrição</label>
+    <textarea name="descricao" class="input" rows="2">${d.descricao||''}</textarea></div>
+    <div class="grid grid-cols-3 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Preço (R$) *</label>
+      <input name="valor" type="number" step="0.01" class="input" required value="${d.valor||''}"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Duração (min) *</label>
+      <input name="duracao_min" type="number" class="input" required value="${d.duracao_min||60}"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Categoria</label>
+      <select name="categoria" class="input">${['Cabelo','Unhas','Estética','Outros'].map(c=>`<option ${d.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    </div>
+  </form>`,
+
+  profissional: (d={}) => `<form id="mform" class="space-y-3">
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Nome *</label>
+      <input name="nome" class="input" required value="${d.nome||''}" placeholder="Nome completo"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Especialidade</label>
+      <input name="especialidade" class="input" value="${d.especialidade||''}" placeholder="Ex: Cabelereira"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Telefone</label>
+      <input name="telefone" class="input" value="${d.telefone||''}" placeholder="(27) 99900-0000"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">E-mail *</label>
+      <input name="email" type="email" class="input" required value="${d.email||''}" placeholder="email@hioapp.com"></div>
+    </div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Comissão (%)</label>
+    <input name="comissao" type="number" step="0.5" min="0" max="100" class="input" value="${d.comissao||0}"></div>
+  </form>`,
+
+  produto: (d={}) => `<form id="mform" class="space-y-3">
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Nome *</label>
+    <input name="nome" class="input" required value="${d.nome||''}" placeholder="Nome do produto"></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Categoria</label>
+      <select name="categoria" class="input">${['Cabelo','Unhas','Pele','Equipamento','Outros'].map(c=>`<option ${d.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Fornecedor</label>
+      <input name="fornecedor" class="input" value="${d.fornecedor||''}" placeholder="Nome do fornecedor"></div>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Quantidade</label>
+      <input name="quantidade" type="number" class="input" value="${d.quantidade||0}"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Vl. Compra</label>
+      <input name="valor_compra" type="number" step="0.01" class="input" value="${d.valor_compra||0}"></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Vl. Venda</label>
+      <input name="valor_venda" type="number" step="0.01" class="input" value="${d.valor_venda||0}"></div>
+    </div>
+  </form>`,
+
+  transacao: (d={}) => `<form id="mform" class="space-y-3">
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Tipo *</label>
+    <select name="tipo" class="input"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Descrição *</label>
+    <input name="descricao" class="input" required placeholder="Descreva o lançamento"></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Valor (R$) *</label>
+      <input name="valor" type="number" step="0.01" class="input" required></div>
+      <div><label class="block text-xs font-medium text-gray-500 mb-1">Data</label>
+      <input name="data_transacao" type="date" class="input" value="${new Date().toISOString().split('T')[0]}"></div>
+    </div>
+  </form>`,
+
+  resgate: (d={}) => `<form id="mform" class="space-y-3">
+    <input type="hidden" name="cliente_id" value="${d.cliente_id||''}">
+    <p class="text-sm">Cliente: <strong>${d.cliente_nome||''}</strong></p>
+    <p class="text-sm">Pontos disponíveis: <strong class="badge badge-rosa">${d.pontos||0} pts</strong></p>
+    <div><label class="block text-xs font-medium text-gray-500 mb-1">Recompensa</label>
+    <select name="recompensa_id" class="input" id="sel-recompensa"><option value="">Carregando...</option></select></div>
+  </form>`,
+};
+
+window.abrirModal = async function(tipo, dados = {}) {
+  modalTipo  = tipo;
+  modalDados = dados;
+  const titulos = { agendamento:'Novo Agendamento', cliente: dados.id ? 'Editar Cliente':'Novo Cliente',
+    servico: dados.id ? 'Editar Serviço':'Novo Serviço', profissional: dados.id ? 'Editar Profissional':'Nova Profissional',
+    produto: dados.id ? 'Editar Produto':'Novo Produto', transacao:'Novo Lançamento', resgate:'Resgatar Pontos' };
+
+  document.getElementById('modal-titulo').textContent = titulos[tipo] || 'Formulário';
+  document.getElementById('modal-corpo').innerHTML = formTemplates[tipo]?.(dados) || '<p>Formulário não encontrado.</p>';
+  document.getElementById('modal').classList.add('open');
+
+  if (tipo === 'agendamento') await preencherSelectsAgendamento();
+  if (tipo === 'resgate')     await preencherSelectResgates();
+};
+
+window.fecharModal = () => document.getElementById('modal').classList.remove('open');
+
+window.salvarModal = async function() {
+  const form = document.getElementById('mform');
+  if (!form) return;
+
+  const dados   = Object.fromEntries(new FormData(form));
+  const btn     = document.getElementById('btn-salvar');
+  btn.disabled  = true;
+  btn.innerHTML = '<i class="ti ti-loader-2 spinner"></i> Salvando...';
+
+  try {
+    const id  = modalDados?.id;
+    const ops = {
+      agendamento: () => {
+        const dataHora = `${dados.data}T${dados.hora}:00`;
+        return post('/agendamentos', { ...dados, data_hora: dataHora });
+      },
+      cliente:      () => id ? put(`/clientes/${id}`, dados)     : post('/clientes', dados),
+      servico:      () => id ? put(`/servicos/${id}`, dados)     : post('/servicos', dados),
+      profissional: () => id ? put(`/profissionais/${id}`, dados): post('/profissionais', dados),
+      produto:      () => id ? put(`/produtos/${id}`, dados)     : post('/produtos', dados),
+      transacao:    () => post('/financeiro', dados),
+      resgate:      () => post('/fidelidade/resgatar', dados),
+    };
+
+    const resultado = await ops[modalTipo]?.();
+    
+    // Se for profissional novo e tem senha gerada
+    if (modalTipo === 'profissional' && !id && resultado?.senha_gerada) {
+      fecharModal();
+      // Exibir modal com a senha
+      alert(`Profissional cadastrado com sucesso!\n\nCredenciais de acesso:\nE-mail: ${dados.email}\nSenha: ${resultado.senha_gerada}\n\nGuarde esta senha com segurança!`);
+    } else {
+      fecharModal();
+      toast('Salvo com sucesso!', 'sucesso');
+    }
+    
+    const pagAtiva = document.querySelector('[data-page].active')?.dataset.page;
+    if (pagAtiva) navegar(pagAtiva);
+  } catch(e) {
+    // toast já foi mostrado
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ti ti-check"></i>Salvar';
+  }
+};
+
+async function preencherSelectsAgendamento() {
+  const [cli, serv, prof] = await Promise.all([
+    get('/clientes', { por: 200 }), get('/servicos'), get('/profissionais')
+  ]);
+  const preencher = (id, itens) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">Selecione...</option>';
+    itens?.data?.forEach(i => sel.add(new Option(i.nome, i.id)));
+  };
+  preencher('sel-cliente', cli);
+  preencher('sel-servico', serv);
+  preencher('sel-profissional', prof);
+}
+
+async function preencherSelectResgates() {
+  const d = await get('/fidelidade');
+  const sel = document.getElementById('sel-recompensa');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Selecione...</option>';
+  (d.recompensas||[]).forEach(r => sel.add(new Option(`${r.nome} (${r.pontos} pts)`, r.id)));
+}
+
+// ── Ações globais ─────────────────────────────────────────
+window.excluirItem = async function(recurso, id, nome) {
+  if (!confirm(`Remover "${nome}"?`)) return;
+  await del(`/${recurso}/${id}`);
+  toast(`"${nome}" removido.`, 'sucesso');
+  const pagAtiva = document.querySelector('[data-page].active')?.dataset.page;
+  if (pagAtiva) navegar(pagAtiva);
+};
+
+window.mudarStatus = async function(id, status) {
+  if (!status) return;
+  await patch(`/agendamentos/${id}/status`, { status });
+  toast(`Status atualizado: ${status}`, 'sucesso');
+  navegar('agenda');
+};
+
+window.selecionarData = function(dataStr) {
+  if (!window.agendaData) window.agendaData = { currentDate: new Date().toISOString().split('T')[0] };
+  window.agendaData.currentDate = dataStr;
+  navegar('agenda');
+};
+
+window.mudarMes = function(delta) {
+  if (!window.agendaData) window.agendaData = { currentDate: new Date().toISOString().split('T')[0] };
+  const currentDate = new Date(window.agendaData.currentDate);
+  currentDate.setMonth(currentDate.getMonth() + delta);
+  window.agendaData.currentDate = currentDate.toISOString().split('T')[0];
+  navegar('agenda');
+};
+
+window.filtrarTabela = function(inputId, tbodyId) {
+  const termo = document.getElementById(inputId)?.value.toLowerCase() || '';
+  document.querySelectorAll(`#${tbodyId} tr`).forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+  });
+};
+
+// ── Inicializar página após render ────────────────────────
+async function inicializarPagina(pagina) {
+  // Nenhuma inicialização adicional necessária por agora
+}
+
+// ── Utils ─────────────────────────────────────────────────
+function badgeStatus(s) {
+  return { agendado:'badge-azul', confirmado:'badge-verde', em_atendimento:'badge-amber',
+           finalizado:'badge-cinza', cancelado:'badge-red' }[s] || 'badge-cinza';
+}
+
+window.toast = function(msg, tipo = 'info') {
+  const cores = { sucesso:'#1D9E75', erro:'#A32D2D', info:'#185FA5', aviso:'#BA7517' };
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = cores[tipo] || cores.info;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+};
+
+// ── WebSocket ─────────────────────────────────────────────
+function conectarWS() {
+  const script = document.createElement('script');
+  script.src = '/socket.io/socket.io.js';
+  script.onload = () => {
+    const socket = io(window.location.origin);
+    socket.on('connect', () => {
+      document.getElementById('ws-dot').style.background = '#1D9E75';
+      document.getElementById('ws-txt').textContent = 'Ao vivo';
+      socket.emit('entrar_admin');
+    });
+    socket.on('disconnect', () => {
+      document.getElementById('ws-dot').style.background = '#d1cfc6';
+      document.getElementById('ws-txt').textContent = 'Offline';
+    });
+    socket.on('novo_agendamento', () => toast('Novo agendamento criado!', 'info'));
+    socket.on('agendamento_atualizado', d => toast(`Agendamento ${d.status}`, 'aviso'));
+    socket.on('whatsapp_enviado', () => toast('WhatsApp enviado!', 'sucesso'));
+  };
+  document.head.appendChild(script);
+}
+
+// ── Auth ──────────────────────────────────────────────────
+window.logout = function() {
+  localStorage.removeItem('hioapp_token');
+  localStorage.removeItem('hioapp_user');
+  window.location.href = '/login.html';
+};
+
+// ── Inicializar ───────────────────────────────────────────
+(async () => {
+  if (!TOKEN) { window.location.href = '/login.html'; return; }
+
+  const user = USER || { nome: 'Usuário', perfil: 'administrador' };
+  document.getElementById('user-avatar').textContent = user.nome.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('user-nome').textContent   = user.nome;
+  document.getElementById('user-perfil').textContent = user.perfil;
+
+  conectarWS();
+  navegar('dashboard');
+})();
+</script>
+</body>
+</html>

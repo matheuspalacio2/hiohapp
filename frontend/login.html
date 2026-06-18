@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HioApp — Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;background:#F8F7F5;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .input{width:100%;padding:9px 12px;border:0.5px solid #d1cfc6;border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:border .15s}
+  .input:focus{border-color:#D4537E}
+  .btn{width:100%;padding:10px;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;
+    background:#D4537E;color:#fff;border:none;font-weight:500;transition:background .15s}
+  .btn:hover{background:#C04570}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .spinner{animation:spin 1s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bg-white rounded-2xl p-8 w-full max-w-sm shadow-sm" style="border:0.5px solid #E8E6DE">
+  <div class="text-center mb-8">
+    <div class="text-2xl font-semibold mb-1" style="color:#D4537E">✦ HioApp</div>
+    <p class="text-sm text-gray-400">Salão de Beleza</p>
+  </div>
+
+  <div id="erro" class="mb-4 p-3 rounded-lg text-sm text-red-700 hidden" style="background:#FCEBEB"></div>
+
+  <form id="form-login" class="space-y-4">
+    <div>
+      <label class="block text-xs font-medium text-gray-500 mb-1.5">E-mail</label>
+      <input id="email" name="email" type="email" class="input" placeholder="palaciomatheus22@gmail.com" required autofocus>
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-gray-500 mb-1.5">Senha</label>
+      <input id="senha" name="senha" type="password" class="input" placeholder="••••••••" required>
+    </div>
+    <button type="submit" class="btn" id="btn-entrar">Entrar</button>
+  </form>
+
+  <p class="text-center text-xs text-gray-400 mt-6">
+    HioApp © 2026
+  </p>
+</div>
+
+<script type="module">
+  // Redirecionar se já logado
+  if (localStorage.getItem('hioapp_token')) {
+    window.location.href = '/';
+  }
+
+  document.getElementById('form-login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const senha = document.getElementById('senha').value;
+    const btn   = document.getElementById('btn-entrar');
+    const erro  = document.getElementById('erro');
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ti ti-loader-2 spinner">↻</i> Entrando...';
+    erro.classList.add('hidden');
+
+    try {
+      const res  = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, senha }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || 'Erro ao fazer login.');
+
+      localStorage.setItem('hioapp_token', data.token);
+      localStorage.setItem('hioapp_user', JSON.stringify(data.usuario));
+      window.location.href = '/';
+
+    } catch (err) {
+      erro.textContent = err.message;
+      erro.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Entrar';
+    }
+  });
+</script>
+</body>
+</html>
